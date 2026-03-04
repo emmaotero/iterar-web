@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iterAR Consultoría</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-bg: #f5f5f0;
+            --color-text: #0f1f2e;
+            --color-navy: #1a3a52;
+            --color-orange: #f59e0b;
+            --color-gray: #3d3d3d;
+            --color-light-gray: #e5e5dd;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(245, 245, 240, 0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid #c4c4bc;
+            z-index: 1000;
+            padding: 1.5rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 90px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 3rem;
+        }
+
+        nav a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.6;
+        }
+
+        /* Hero */
+        .hero {
+            margin-top: 130px;
+            padding: 4rem 4rem 8rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero h1 {
+            font-size: 5.5rem;
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            margin-bottom: 2rem;
+            max-width: 1200px;
+        }
+
+        .hero h1 .infinity {
+            background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-orange) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.2em;
+            display: inline-block;
+            vertical-align: middle;
+            margin: 0 0.1em;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--color-gray);
+            max-width: 700px;
+            margin-bottom: 4rem;
+            line-height: 1.6;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: var(--color-navy);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border: 2px solid var(--color-navy);
+        }
+
+        .btn:hover {
+            background: var(--color-orange);
+            border-color: var(--color-orange);
+        }
+
+        /* Section */
+        section {
+            padding: 6rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-orange);
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 3rem;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4rem 3rem;
+            margin-top: 6rem;
+        }
+
+        .service {
+            border-top: 3px solid #1a1a1a;
+            padding-top: 2rem;
+            position: relative;
+        }
+
+        .service::before {
+            content: attr(data-number);
+            position: absolute;
+            top: -1.5rem;
+            left: 0;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--color-orange);
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .service h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .service p {
+            color: var(--color-gray);
+            line-height: 1.7;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .service ul {
+            list-style: none;
+            margin-top: 1rem;
+            padding-left: 0;
+        }
+
+        .service ul li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--color-gray);
+            font-size: 0.95rem;
+        }
+
+        .service ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--color-orange);
+            font-weight: bold;
+        }
+
+        /* Banner */
+        .banner {
+            background: var(--color-navy);
+            color: white;
+            padding: 8rem 4rem;
+            margin: 8rem 0;
+        }
+
+        .banner-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .banner h2 {
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .banner p {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .banner .btn {
+            background: white;
+            color: var(--color-navy);
+            border-color: white;
+        }
+
+        .banner .btn:hover {
+            background: var(--color-orange);
+            color: white;
+            border-color: var(--color-orange);
+        }
+
+        /* About */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            margin-top: 6rem;
+        }
+
+        .about-text {
+            font-size: 1.25rem;
+            line-height: 1.7;
+            color: var(--color-gray);
+        }
+
+        .about-text p {
+            margin-bottom: 2rem;
+        }
+
+        .about-highlight {
+            border-left: 4px solid var(--color-orange);
+            padding-left: 2rem;
+            font-weight: 600;
+            color: var(--color-navy);
+        }
+
+        .about-visual {
+            background: #e0e0d8;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10rem;
+            color: rgba(0, 0, 0, 0.08);
+        }
+
+        /* Blog */
+        .blog {
+            background: #d9d9d0;
+            padding: 8rem 4rem;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-top: 6rem;
+        }
+
+        .blog-item {
+            background: white;
+            padding: 3rem;
+            transition: transform 0.3s;
+            border: 2px solid #b8b8b0;
+        }
+
+        .blog-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .blog-item.featured {
+            grid-row: span 2;
+            padding: 4rem;
+        }
+
+        .blog-date {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--color-orange);
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-item h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .blog-item.featured h3 {
+            font-size: 3rem;
+        }
+
+        .blog-item p {
+            color: var(--color-gray);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .blog-link {
+            color: var(--color-navy);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .blog-link:hover {
+            color: var(--color-orange);
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 8rem;
+            margin-top: 6rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.85rem;
+            color: var(--color-orange);
+        }
+
+        .contact-info p,
+        .contact-info a {
+            font-size: 1.5rem;
+            color: var(--color-navy);
+            text-decoration: none;
+            margin-bottom: 3rem;
+            display: block;
+            transition: opacity 0.3s;
+        }
+
+        .contact-info a:hover {
+            opacity: 0.6;
+        }
+
+        form {
+            display: grid;
+            gap: 2.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.75rem;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 1.2rem 0;
+            border: none;
+            border-bottom: 2px solid #ddd;
+            background: transparent;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-bottom-color: var(--color-navy);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        button[type="submit"] {
+            justify-self: start;
+            padding: 1.2rem 3rem;
+            background: var(--color-navy);
+            color: white;
+            border: 2px solid var(--color-navy);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        button[type="submit"]:hover {
+            background: var(--color-orange);
+            border-color: var(--color-orange);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-navy);
+            color: white;
+            padding: 4rem;
+            text-align: center;
+        }
+
+        footer p {
+            margin-bottom: 2rem;
+            opacity: 0.7;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 4.5rem;
+            }
+
+            h2 {
+                font-size: 3rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .blog-item.featured {
+                grid-row: span 1;
+            }
+        }
+
+        @media (max-width: 640px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero,
+            section {
+                padding: 4rem 2rem;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            h2 {
+                font-size: 2.5rem;
+            }
+
+            .nav-container {
+                padding: 0 2rem;
+            }
+
+            .blog-item h3 {
+                font-size: 1.5rem;
+            }
+
+            .blog-item.featured h3 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Smooth animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <img src="logo-optimized.png" alt="iterAR">
+            </div>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#publicaciones">Publicaciones</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+        <h1>Soluciones <span class="infinity">∞</span> para el crecimiento estratégico</h1>
+        <p>Asesoramiento económico, financiero y político especializado para emprendedores que buscan transformar sus ideas en negocios sostenibles.</p>
+        <a href="#contacto" class="btn">Comenzar ahora</a>
+    </section>
+
+    <!-- Services -->
+    <section id="servicios">
+        <div class="section-label">Servicios</div>
+        <h2>Qué hacemos</h2>
+        
+        <div class="services-grid">
+            <div class="service fade-in" data-number="01">
+                <h3>Asesoramiento para Emprendedores</h3>
+                <p>Te acompañamos desde la idea inicial hasta la consolidación de tu negocio, con estrategias personalizadas.</p>
+                <ul>
+                    <li>Validación de modelo de negocio</li>
+                    <li>Planificación estratégica</li>
+                    <li>Análisis de viabilidad</li>
+                </ul>
+            </div>
+            <div class="service fade-in" data-number="02">
+                <h3>Análisis Financiero</h3>
+                <p>Desarrollamos análisis profundos y estrategias de gestión para optimizar recursos y maximizar resultados.</p>
+                <ul>
+                    <li>Proyecciones financieras</li>
+                    <li>Gestión de flujo de caja</li>
+                    <li>Análisis de rentabilidad</li>
+                </ul>
+            </div>
+            <div class="service fade-in" data-number="03">
+                <h3>Consultoría Política</h3>
+                <p>Asesoramiento en análisis de políticas públicas, estrategia política y comunicación institucional.</p>
+                <ul>
+                    <li>Análisis de coyuntura</li>
+                    <li>Estrategia y comunicación</li>
+                    <li>Evaluación de políticas</li>
+                </ul>
+            </div>
+            <div class="service fade-in" data-number="04">
+                <h3>Planillas Personalizadas</h3>
+                <p>Herramientas de gestión diseñadas específicamente para las necesidades de tu negocio.</p>
+                <ul>
+                    <li>Control financiero</li>
+                    <li>Dashboards de gestión</li>
+                    <li>Automatización de reportes</li>
+                </ul>
+            </div>
+            <div class="service fade-in" data-number="05">
+                <h3>Apps de Gestión</h3>
+                <p>Aplicaciones a medida para digitalizar y optimizar los procesos de tu emprendimiento.</p>
+                <ul>
+                    <li>Sistemas de gestión empresarial</li>
+                    <li>Integración de sistemas</li>
+                    <li>Soluciones cloud</li>
+                </ul>
+            </div>
+            <div class="service fade-in" data-number="06">
+                <h3>Estrategia Integral</h3>
+                <p>Visión 360° combinando todas nuestras áreas de expertise para tu negocio.</p>
+                <ul>
+                    <li>Diagnóstico integral</li>
+                    <li>Plan de acción personalizado</li>
+                    <li>Acompañamiento continuo</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    
+    <div class="banner">
+        <div class="banner-content">
+            <h2>Planilla Financiera Gratuita</h2>
+            <p>Descargá nuestra planilla de análisis financiero y comenzá a tomar decisiones basadas en datos.</p>
+            <a href="https://docs.google.com/spreadsheets/d/1PelryC9KZbXQrDeSsqF20qrISg3o656Q/edit?usp=drive_link&ouid=114919126247039125614&rtpof=true&sd=true" target="_blank" class="btn">Descargar gratis</a>
+        </div>
+    </div>
+
+    <!-- About -->
+    <section id="nosotros">
+        <div class="section-label">Sobre nosotros</div>
+        <h2>Quiénes somos</h2>
+        
+        <div class="about-grid">
+            <div class="about-text fade-in">
+                <p>En iterAR Consultoría creemos en la mejora continua, como lo simboliza nuestro nombre con el símbolo del infinito. Cada iteración nos acerca más al éxito.</p>
+                <p>Somos un equipo conformado por economistas con larga trayectoria en asesoramiento económico y político, combinando experiencia académica y práctica.</p>
+                <p class="about-highlight">Nuestro enfoque combina rigor técnico con comprensión profunda de la realidad argentina.</p>
+            </div>
+            <div class="about-visual fade-in">∞</div>
+        </div>
+    </section>
+
+    <!-- Blog -->
+    <section id="publicaciones" class="blog">
+        <div class="section-label">Publicaciones</div>
+        <h2>Análisis</h2>
+        
+        <div class="blog-grid">
+            <div class="blog-item featured fade-in">
+                <div class="blog-date">Febrero 2026</div>
+                <h3>Informe Mensual de Coyuntura - Febrero 2026</h3>
+                <p>Análisis completo de los mercados argentinos e internacionales. Continuidad en la tendencia positiva de los activos argentinos y evolución de variables macroeconómicas clave.</p>
+                <a href="https://drive.google.com/file/d/1JcANnP9yzIsalwxGl_aDzS2K4Rkq37N_/view?usp=drive_link" target="_blank" class="blog-link">Leer informe →</a>
+            </div>
+            <div class="blog-item fade-in">
+                <div class="blog-date">Enero 2026</div>
+                <h3>Informe Mensual de Coyuntura - Enero 2026</h3>
+                <p>Riesgo país perfora 500 pb, S&P Merval +7.3% en USD y reservas BCRA superan USD 45.000 millones.</p>
+                <a href="https://drive.google.com/file/d/1Z0totXVmkcUn3VkuNUXErBy2WDj_fsF4/view?usp=sharing" target="_blank" class="blog-link">Leer informe →</a>
+            </div>
+            <div class="blog-item fade-in">
+                <div class="blog-date">Síguenos</div>
+                <h3>Instagram</h3>
+                <p>Análisis semanales e insights del mercado.</p>
+                <a href="https://instagram.com/iterarconsultoria" target="_blank" class="blog-link">@iterarconsultoria →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contacto">
+        <div class="section-label">Contacto</div>
+        <h2>Hablemos</h2>
+        
+        <div class="contact-grid">
+            <div class="contact-info fade-in">
+                <div>
+                    <h3>Email</h3>
+                    <a href="mailto:consultoriaiterar@gmail.com">consultoriaiterar@gmail.com</a>
+                </div>
+                <div>
+                    <h3>Instagram</h3>
+                    <a href="https://instagram.com/iterarconsultoria" target="_blank">@iterarconsultoria</a>
+                </div>
+                <div>
+                    <h3>Ubicación</h3>
+                    <p>La Plata, Buenos Aires</p>
+                </div>
+            </div>
+            
+            <form class="fade-in" name="contacto" method="POST" data-netlify="true" action="/gracias.html">
+                <input type="hidden" name="form-name" value="contacto">
+                <div class="form-group">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="emprendimiento">Emprendimiento</label>
+                    <input type="text" id="emprendimiento" name="emprendimiento">
+                </div>
+                <div class="form-group">
+                    <label for="servicio">Servicio</label>
+                    <select id="servicio" name="servicio">
+                        <option value="">Seleccionar</option>
+                        <option value="emprendedores">Asesoramiento para Emprendedores</option>
+                        <option value="financiero">Análisis Financiero</option>
+                        <option value="politica">Consultoría Política</option>
+                        <option value="planillas">Planillas Personalizadas</option>
+                        <option value="apps">Apps de Gestión</option>
+                        <option value="integral">Estrategia Integral</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" required></textarea>
+                </div>
+                <button type="submit">Enviar</button>
+            </form>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 iterAR Consultoría</p>
+        <div class="footer-links">
+            <a href="mailto:consultoriaiterar@gmail.com">Email</a>
+            <a href="https://instagram.com/iterarconsultoria" target="_blank">Instagram</a>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
